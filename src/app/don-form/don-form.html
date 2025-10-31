@@ -1,0 +1,20 @@
+<div class="don-form">
+  <h3>Faire un don pour l'élément #{{ elementId }}</h3>
+
+  <label>Type de don :</label>
+  <select [(ngModel)]="donType" name="donType">
+    <option value="argent">Argent</option>
+    <option value="nourriture">Nourriture</option>
+    <option value="vetements">Vêtements</option>
+  </select>
+
+  <div *ngIf="donType === 'argent'">
+    <label>Montant :</label>
+    <input type="number" [(ngModel)]="montant" name="montant">
+  </div>
+
+  <label>Description :</label>
+  <textarea [(ngModel)]="description" name="description"></textarea>
+
+  <button (click)="submitDon()">Envoyer le don</button>
+</div>

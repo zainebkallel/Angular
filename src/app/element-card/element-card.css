@@ -1,0 +1,82 @@
+/* Container de la carte */
+.element-card {
+  width: 300px;
+  height: 200px; /* ← fixe la hauteur */
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin: 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hover effet */
+.element-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Header */
+.element-header {
+  background: #d12f2f;
+  color: white;
+  padding: 15px 20px;
+  text-align: center;
+}
+
+.element-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+/* Body */
+.element-body {
+  padding: 15px 20px;
+  flex-grow: 1;
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  overflow: hidden;       /* pour cacher le texte qui dépasse */
+  text-overflow: ellipsis; /* ajoute "..." si texte trop long */
+}
+
+/* Footer */
+.element-footer {
+  padding: 15px 20px;
+  text-align: center;
+  background: #f9f9f9;
+  border-top: 1px solid #eee;
+}
+
+/* Bouton */
+.element-footer button {
+  padding: 10px 20px;
+  background: #d12f2f;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.element-footer button:hover {
+  background: hwb(0 18% 28%);
+  transform: translateY(-2px);
+}
+
+.element-footer button:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .element-card {
+    width: 90%;
+    height: auto; /* ← laisse la hauteur s’adapter sur mobile */
+    margin: 15px auto;
+  }
+}

@@ -1,0 +1,171 @@
+/* ================= Modern Header ================= */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #380502;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between; /* logo à gauche, nav à droite */
+  align-items: center;
+  padding: 15px 80px; /* ← augmente le padding gauche/droite */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  z-index: 1000;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.3s, padding 0.3s;
+}
+
+.main-header:hover {
+  background: #a58176;
+}
+
+.main-header .logo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fefefe;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 25px;       /* espace entre les liens */
+  /* on enlève margin-left:auto et padding-left pour contrôler par le header */
+}
+
+.nav-menu a {
+  color: #fefefe;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.nav-menu a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffd700;
+  transform: translateY(-2px);
+}
+
+/* Responsive header */
+@media (max-width: 768px) {
+  .main-header {
+    flex-direction: column;
+    padding: 15px 20px;
+    gap: 10px;
+  }
+
+  .nav-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+}
+
+
+
+
+
+/* ================= Main Container ================= */
+.home-container {
+  max-width: 1200px;
+  margin: 120px auto 40px; /* marge top pour header */
+  padding: 0 20px;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.home-container h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #1e293b;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ================= Elements Grid ================= */
+.elements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+  justify-items: center;
+}
+
+/* Modern element card */
+.element-card {
+  width: 100%;
+  max-width: 320px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, box-shadow 0.3s;
+  font-family: 'Inter', sans-serif;
+}
+
+.element-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.element-header {
+  background: linear-gradient(135deg, #4f46e5, #2563eb);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.element-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.element-body {
+  padding: 20px;
+  flex-grow: 1;
+  color: #334155;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.element-footer {
+  padding: 15px 20px;
+  text-align: center;
+  background: #f1f5f9;
+  border-top: 1px solid #e2e8f0;
+}
+
+.element-footer button {
+  padding: 10px 25px;
+  background: #4f46e5;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.element-footer button:hover {
+  background: #2563eb;
+  transform: translateY(-3px);
+}
+
+.element-footer button:active {
+  transform: translateY(0);
+}
+
+/* Responsive grid for small screens */
+@media (max-width: 600px) {
+  .elements-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}

@@ -1,0 +1,17 @@
+
+<!-- Header -->
+<header class="main-header">
+  <div class="logo">Croissant Rouge Tunisie</div>
+  <nav class="nav-menu">
+    <a routerLink="/">Accueil</a>
+    <a routerLink="/mes-dons">Mes Dons</a>
+    <a routerLink="/login">Login</a>
+  </nav>
+</header>
+
+<div class="home-container">
+  <h2>Liste des éléments disponibles</h2>
+  <div class="elements-grid">
+    <app-element-card *ngFor="let e of elements" [element]="e"></app-element-card>
+  </div>
+</div>
