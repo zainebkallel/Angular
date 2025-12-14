@@ -21,7 +21,7 @@ export class DonForm implements OnInit {
   element: Element | null = null;
 
   constructor(
-    private route: ActivatedRoute,
+    private route: ActivatedRoute, 
     private http: HttpClient
   ) {}
 
@@ -34,11 +34,11 @@ export class DonForm implements OnInit {
     const donData = {
       type: this.donType,
       montant: this.montant,
-      description: this.description
+      description: this.description,
     };
-
+    const storedId = localStorage.getItem('donateurId');
     this.http.post(
-      `http://localhost:8080/api/donnateurs/1/dons?elementId=${this.elementId}`,
+      `http://localhost:8080/api/donnateurs/${storedId}/dons?elementId=${this.elementId}`,
       donData
     ).subscribe({
       next: () => alert('✅ Don effectué avec succès !'),

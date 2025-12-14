@@ -1,0 +1,29 @@
+<div class="mes-dons-container">
+  <div class="header-bar">
+    <img
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Croissant_Rouge_Tunisien_Logo.svg/2560px-Croissant_Rouge_Tunisien_Logo.svg.png"
+      class="logo"
+      alt="Croissant Rouge"
+    />
+    <h2>🌟 Mes Dons</h2>
+  </div>
+
+  <p *ngIf="message" class="message">{{ message }}</p>
+
+  <div class="don-list" *ngIf="dons.length > 0; else noDons">
+    <div class="don-card" *ngFor="let don of dons" (deleted)="loadDons()">
+      <div class="don-header">
+        <span class="don-type">{{ don.typeDon | uppercase }}</span>
+        <span class="don-date">📅 {{ don.dateDon }}</span>
+      </div>
+      <div class="don-content">
+        <p *ngIf="don.montant" class="amount">💰 {{ don.montant }} DT</p>
+        <p *ngIf="don.description" class="description">📝 {{ don.description }}</p>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noDons>
+    <p>Vous n’avez effectué aucun don pour l’instant.</p>
+  </ng-template>
+</div>

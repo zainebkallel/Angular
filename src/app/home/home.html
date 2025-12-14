@@ -6,6 +6,7 @@
     <a routerLink="/">Accueil</a>
     <a routerLink="/mes-dons">Mes Dons</a>
     <a routerLink="/login">Login</a>
+
   </nav>
 </header>
 
@@ -13,5 +14,6 @@
   <h2>Liste des éléments disponibles</h2>
   <div class="elements-grid">
     <app-element-card *ngFor="let e of elements" [element]="e"></app-element-card>
+    <!--    [element]="e" on passe chaque élément au composant ElementCard via @Input()    -->
   </div>
 </div>

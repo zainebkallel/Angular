@@ -34,20 +34,22 @@
   /* on enlève margin-left:auto et padding-left pour contrôler par le header */
 }
 
+
 .nav-menu a {
-  color: #fefefe;
+  color: white;
   text-decoration: none;
+  margin-left: 25px;
   font-weight: 500;
-  font-size: 1rem;
-  padding: 8px 16px;
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  transition: 0.3s;
 }
 
 .nav-menu a:hover {
-  background-color: rgba(255, 255, 255, 0.15);
   color: #ffd700;
-  transform: translateY(-2px);
+}
+.category-section {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
 }
 
 /* Responsive header */

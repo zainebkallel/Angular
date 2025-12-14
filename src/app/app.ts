@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterOutlet ,provideRouter } from '@angular/router';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'; // 👈 ajoute cette ligne
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'; // cette ligne
 import { bootstrapApplication } from '@angular/platform-browser';
 import { HomeComponent } from './home/home';
-import { ElementService } from './services/element'; // <-- assure-toi du chemin exact
+import { ElementService } from './services/element'; // assurer du chemin exact
 import { routes } from './app.routes'; 
 
 @Component({

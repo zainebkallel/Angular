@@ -14,7 +14,7 @@ import { Router } from '@angular/router';
   styleUrl: './element-card.css',
 })
 export class ElementCard {
- @Input() element!: Element;
+ @Input() element!: Element;   // recevoir l'élément du parent
    constructor(private router: Router) {}
     goToDon() {
     this.router.navigate(['/don', this.element.id]);

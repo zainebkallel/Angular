@@ -1,0 +1,21 @@
+<p>admin works!</p>
+         
+         
+  <div class="don-list" *ngIf="dons.length > 0; else noDons">
+    <div class="don-card" *ngFor="let don of dons" >
+      <div class="don-header">
+        <span class="don-type">{{ don.typeDon }}</span>
+        <span class="don-date">📅 {{ don.dateDon }}</span>
+      </div>
+      <div class="don-content">
+        <p *ngIf="don.montant" class="amount">💰 {{ don.montant }} DT</p>
+        <p *ngIf="don.description" class="description">📝 {{ don.description }}</p>
+        <p *ngIf="don.description" class="donateur">📝 {{ don.donateurId }}</p>
+         
+      </div>
+      <button class="confirmation" (click)="confirmer(don.id!)"> Confirmer le don du donateur </button>
+    </div>
+  </div>
+  <ng-template #noDons>
+  <p>Il n’y a aucun don à afficher.</p>
+</ng-template>

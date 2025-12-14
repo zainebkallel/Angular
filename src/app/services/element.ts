@@ -12,12 +12,24 @@ export interface Element {
 @Injectable({
   providedIn: 'root'
 })
+
+//recupere les elements dans la liste Observable<Element[]
+
+
 export class ElementService {
-  private apiUrl = 'http://localhost:8080/api/donnateurs/1'; // exemple : donnateur ID = 1
 
   constructor(private http: HttpClient) {}
 
   getElements(): Observable<Element[]> {
-    return this.http.get<Element[]>(this.apiUrl);
+   
+    const url = `http://localhost:8080/api/admin`;
+    
+    return this.http.get<Element[]>(url);
   }
+  
+ 
+
 }
+
+
+//angular utilise HttpClient pour envoyer une requête GET à Spring Boot

@@ -1,0 +1,17 @@
+<div class="don-card">
+  <div class="don-header">
+    <span class="don-type">{{ don.typeDon }}</span>
+    <span class="don-date">📅 {{ don.dateDon }}</span>
+  </div>
+
+  <div class="don-content">
+    <p *ngIf="don.montant" class="amount">💰 {{ don.montant }} DT</p>
+    <p *ngIf="don.description" class="description">📝 {{ don.description }}</p>
+  </div>
+
+  <div class="don-actions">
+    <button class="btn-edit">✏ Modifier</button>
+    <button (click)="deleteDon()">🗑 Supprimer</button>
+
+  </div>
+</div>
